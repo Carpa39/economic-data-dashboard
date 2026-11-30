@@ -1,568 +1,479 @@
 {
- "run_started": "2026-11-30T10:00:27+00:00",
- "run_finished": "2026-11-30T10:01:33+00:00",
+ "run_started": "2026-11-30T10:07:44+00:00",
+ "run_finished": "2026-11-30T10:12:23+00:00",
  "us_date_used_for_calendars": "2026-11-30",
- "last_successful_run": "2026-11-30T10:01:33+00:00",
+ "last_successful_run": "2026-11-30T10:12:23+00:00",
  "summary": {
   "implemented": 92,
-  "retrieved_ok": 1,
+  "retrieved_ok": 89,
   "stale": 0,
-  "config_error": 0,
-  "no_data": 91,
+  "config_error": 3,
+  "no_data": 0,
   "outstanding": 0
  },
- "fred_api_calls": 88,
- "source_errors": {
-  "fred:A091RC1Q027SBEA": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:A191RL1Q225SBEA": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:A261RL1Q225SBEA": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:ANFCI": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:AWHAETP": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:BAMLC0A0CM": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:BAMLH0A0HYM2": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:BOPGSTB": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:BUSLOANS": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:CCSA": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:CES0500000003": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:CFNAI": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:CIVPART": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:CPIAUCNS": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:CPIAUCSL": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:CPILFENS": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:CPILFESL": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:CPROFIT": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:CSUSHPINSA": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:DCOILBRENTEU": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:DCOILWTICO": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:DFEDTARL": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:DFEDTARU": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:DFII10": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:DFII5": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:DGORDER": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:DGS10": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:DGS2": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:DGS30": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:DGS5": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:DRCCLACBS": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:DRSDCILM": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:DRSFRMACBS": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:DRTSCILM": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:DRTSCLCC": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:DSPIC96": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:DTWEXBGS": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:ECIALLCIV": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:EFFR": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:EMRATIO": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:GDPC1": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:GDPNOW": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:HOUST": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:HPIPONM226S": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:HSN1F": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:ICSA": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:INDPRO": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:JTSHIR": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:JTSJOL": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:JTSLDR": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:JTSQUR": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:M2SL": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:MCUMFN": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:MICH": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:MORTGAGE30US": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:MSACSR": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:MTSDS133FMS": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:MTSO133FMS": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:MTSR133FMS": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:NEWORDER": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:NFCI": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:PAYEMS": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:PCEC96": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:PCEPI": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:PCEPILFE": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:PCETRIM12M159SFRBDAL": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:PCOPPUSDM": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:PERMIT": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:PPIFIS": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:PSAVERT": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:RRPONTSYD": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:RSAFS": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:SAHMREALTIME": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:T10Y2Y": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:T10Y3M": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:T10YIE": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:T5YIE": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:T5YIFR": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:TDSP": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:THREEFYTP10": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:TOTALSL": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:TRMMEANCPIM158SFRBCLE": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:U6RATE": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:UMCSENT": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:UNRATE": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:VIXCLS": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:WALCL": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-  "fred:WRESBAL": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information."
- },
+ "fred_api_calls": 439,
+ "source_errors": {},
  "provider_errors": [],
  "indicators": {
   "ust_2y": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "ust_5y": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "ust_10y": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "ust_30y": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "spread_10y2y": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "spread_10y3m": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "tips_5y": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "tips_10y": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "effr": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "fed_target_upper": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "fed_target_lower": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "term_premium_10y": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "breakeven_5y": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "breakeven_10y": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "fwd_5y5y": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "cpi_yoy": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "cpi_mom": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "core_cpi_yoy": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "core_cpi_mom": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "pce_yoy": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "core_pce_yoy": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "core_pce_mom": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "ppi_fd_mom": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "eci_qoq": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "umich_infl_1y": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "trimmed_pce_dallas": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "trimmed_cpi_cleveland": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "nfp_change": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "unrate": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "u6": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "claims_initial": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "claims_continuing": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "jolts_openings": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "jolts_quits": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "jolts_hires": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "jolts_layoffs": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "ahe_yoy": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "ahe_mom": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "lfpr": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "emratio": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "avg_weekly_hours": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "sahm": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "gdp_qoq_saar": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
+   "status": "config_error",
+   "message": "Withheld: series metadata does not match the registry (units lack 'annual rate' (FRED units: Percent Change from Preceding Period))",
    "last_success": null
   },
   "gdp_yoy": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "gdi_qoq_saar": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "gdpnow": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "indpro_mom": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "cu_mfg": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "durables_mom": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "core_capex_mom": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "cfnai": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "retail_mom": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "real_pce_mom": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "real_dpi_mom": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "saving_rate": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "umich_sentiment": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "delayed_source",
+   "message": "Shown on FRED with a publisher-requested delay.",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "consumer_credit_change": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
+   "status": "config_error",
+   "message": "Withheld: series metadata does not match the registry (units lack 'billions' (FRED units: Millions of U.S. Dollars))",
    "last_success": null
   },
   "debt_service_ratio": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "housing_starts": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "building_permits": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "new_home_sales": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "case_shiller_yoy": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "fhfa_hpi_mom": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "mortgage30": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "months_supply_new": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "hy_oas": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "ig_oas": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "sloos_ci_standards": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "sloos_consumer_standards": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "sloos_ci_demand": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "nfci": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "anfci": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "ci_loans_yoy": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "cc_delinquency": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "mortgage_delinquency": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "fed_total_assets": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "m2_yoy": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "reserves": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
+   "status": "config_error",
+   "message": "Withheld: series metadata does not match the registry (units lack 'billions' (FRED units: Millions of U.S. Dollars))",
    "last_success": null
   },
   "on_rrp": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "corp_profits_qoq": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "vix": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "deficit_monthly": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "deficit_12m": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "federal_debt": {
    "status": "current",
    "message": "",
-   "last_success": "2026-11-30T10:00:27+00:00"
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "federal_interest": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "usd_broad": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "wti": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "brent": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "copper": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "trade_balance": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "fed_receipts": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   },
   "fed_outlays": {
-   "status": "no_data",
-   "message": "series: HTTP 400 Bad Request.  The value for variable api_key is not a 32 character alpha-numeric lower-case string.  Read https://fred.stlouisfed.org/docs/api/api_key.html for more information.",
-   "last_success": null
+   "status": "current",
+   "message": "",
+   "last_success": "2026-11-30T10:07:44+00:00"
   }
  }
 }
