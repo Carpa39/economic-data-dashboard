@@ -1,0 +1,1849 @@
+# =============================================================================
+# Indicator registry
+# =============================================================================
+# One entry per indicator. The pipeline (scripts/build_data.py) reads this file.
+#
+# status:
+#   implemented  - retrieved automatically. Shown on the dashboard only after the
+#                  series passes the run-time metadata check ("check" block).
+#   awaiting     - not yet integrated (reason in notes).
+#   licensed     - requires a commercial licence or subscription.
+#   unavailable  - no suitable public source identified.
+#   discontinued - publisher has stopped the series.
+#
+# provider: fred | treasury_fiscal | none
+#
+# transform (applied to the source series, in order):
+#   level      - value as published
+#   pct_mom    - % change on previous month         (monthly series only)
+#   pct_qoq    - % change on previous quarter, not annualised (quarterly only)
+#   pct_yoy    - % change on same period a year earlier (12 months / 4 quarters)
+#   diff       - absolute change on previous period
+#   sum_12m    - rolling 12-month sum (monthly only; all 12 months required)
+# scale: multiplier applied after the transform (e.g. 0.001 to turn $mn into $bn,
+#        100 to turn percentage points into basis points).
+#
+# check: verified against FRED series metadata on EVERY run. If any element does
+#        not match, the indicator is withheld (status "config_error") rather than
+#        displayed. This protects against wrong or re-purposed series IDs.
+#   title:     every keyword must appear in the FRED series title (case-insensitive)
+#   units:     every keyword must appear in the FRED units string (case-insensitive)
+#   frequency: D, W, M or Q (FRED frequency_short; weekly variants accepted as W)
+#   sa:        SA, SAAR or NSA (SA also accepts SAAR)
+#
+# stages: optional labels for successive releases of the same observation
+#         (e.g. GDP advance / second / third estimate). Derived from ALFRED
+#         vintage dates. Leave out where the concept does not apply.
+#
+# priority: core = first-wave indicators targeted for publisher cross-checks.
+# =============================================================================
+
+defaults:
+  country: US
+  # Some FRED series are copyrighted by their publisher (FRED marks these in the
+  # series notes, e.g. ICE BofA, S&P/Case-Shiller, Cboe, University of Michigan).
+  # GitHub Pages sites on free plans are public. Set this to false to keep such
+  # series out of the published files (they are then listed as "Withheld (copyright)").
+  publish_copyrighted_series: true
+  provider: fred
+  decimals: 1
+  scale: 1
+  publication_date_method: >-
+    First and latest ALFRED vintage dates for the latest observation, accepted only
+    where they match a date in the FRED release calendar for the series' release.
+  calendar_method: >-
+    FRED release calendar (fred/release/dates with future dates included), which FRED
+    compiles from publisher release schedules.
+
+categories:
+  - {id: rates,    name: "Interest Rates and Treasury Markets"}
+  - {id: inflation, name: "Inflation and Inflation Expectations"}
+  - {id: labour,   name: "Employment and Labour Markets"}
+  - {id: growth,   name: "Economic Growth and Business Activity"}
+  - {id: consumer, name: "Consumer Spending and Sentiment"}
+  - {id: housing,  name: "Housing and Property"}
+  - {id: credit,   name: "Credit and Financial Conditions"}
+  - {id: markets,  name: "Corporate Earnings and Financial Markets"}
+  - {id: fiscal,   name: "Fiscal Policy, Currencies and Commodities"}
+
+indicators:
+
+# -----------------------------------------------------------------------------
+# A. Interest Rates and Treasury Markets
+# -----------------------------------------------------------------------------
+- id: ust_2y
+  name: US 2-year Treasury yield
+  category: rates
+  frequency: daily
+  status: implemented
+  source: Federal Reserve Board (H.15)
+  source_url: https://www.federalreserve.gov/releases/h15/
+  series_id: DGS2
+  transform: level
+  decimals: 2
+  unit: "%"
+  seasonal_adjustment: NSA
+  definition: Market yield on US Treasury securities at 2-year constant maturity, quoted on an investment basis.
+  check: {title: ["2-Year", "Constant Maturity"], units: ["percent"], frequency: D, sa: NSA}
+
+- id: ust_5y
+  name: US 5-year Treasury yield
+  category: rates
+  frequency: daily
+  status: implemented
+  source: Federal Reserve Board (H.15)
+  source_url: https://www.federalreserve.gov/releases/h15/
+  series_id: DGS5
+  transform: level
+  decimals: 2
+  unit: "%"
+  seasonal_adjustment: NSA
+  definition: Market yield on US Treasury securities at 5-year constant maturity, quoted on an investment basis.
+  check: {title: ["5-Year", "Constant Maturity"], units: ["percent"], frequency: D, sa: NSA}
+
+- id: ust_10y
+  name: US 10-year Treasury yield
+  category: rates
+  frequency: daily
+  status: implemented
+  priority: core
+  source: Federal Reserve Board (H.15)
+  source_url: https://www.federalreserve.gov/releases/h15/
+  series_id: DGS10
+  transform: level
+  decimals: 2
+  unit: "%"
+  seasonal_adjustment: NSA
+  definition: Market yield on US Treasury securities at 10-year constant maturity, quoted on an investment basis.
+  check: {title: ["10-Year", "Constant Maturity"], units: ["percent"], frequency: D, sa: NSA}
+
+- id: ust_30y
+  name: US 30-year Treasury yield
+  category: rates
+  frequency: daily
+  status: implemented
+  source: Federal Reserve Board (H.15)
+  source_url: https://www.federalreserve.gov/releases/h15/
+  series_id: DGS30
+  transform: level
+  decimals: 2
+  unit: "%"
+  seasonal_adjustment: NSA
+  definition: Market yield on US Treasury securities at 30-year constant maturity, quoted on an investment basis.
+  check: {title: ["30-Year", "Constant Maturity"], units: ["percent"], frequency: D, sa: NSA}
+
+- id: spread_10y2y
+  name: 10-year minus 2-year Treasury spread
+  category: rates
+  frequency: daily
+  status: implemented
+  source: Federal Reserve Bank of St. Louis (from H.15)
+  source_url: https://fred.stlouisfed.org/series/T10Y2Y
+  series_id: T10Y2Y
+  transform: level
+  scale: 100
+  decimals: 0
+  unit: bp
+  seasonal_adjustment: NSA
+  definition: 10-year constant-maturity yield minus 2-year constant-maturity yield. FRED publishes in percentage points; shown here in basis points (x100).
+  check: {title: ["10-Year", "2-Year"], units: ["percent"], frequency: D, sa: NSA}
+
+- id: spread_10y3m
+  name: 10-year minus 3-month Treasury spread
+  category: rates
+  frequency: daily
+  status: implemented
+  source: Federal Reserve Bank of St. Louis (from H.15)
+  source_url: https://fred.stlouisfed.org/series/T10Y3M
+  series_id: T10Y3M
+  transform: level
+  scale: 100
+  decimals: 0
+  unit: bp
+  seasonal_adjustment: NSA
+  definition: 10-year constant-maturity yield minus 3-month constant-maturity yield. FRED publishes in percentage points; shown here in basis points (x100).
+  check: {title: ["10-Year", "3-Month"], units: ["percent"], frequency: D, sa: NSA}
+
+- id: tips_5y
+  name: 5-year real Treasury yield (TIPS)
+  category: rates
+  frequency: daily
+  status: implemented
+  source: Federal Reserve Board (H.15)
+  source_url: https://www.federalreserve.gov/releases/h15/
+  series_id: DFII5
+  transform: level
+  decimals: 2
+  unit: "%"
+  seasonal_adjustment: NSA
+  definition: Market yield on Treasury inflation-indexed securities at 5-year constant maturity.
+  check: {title: ["5-Year", "Inflation-Indexed"], units: ["percent"], frequency: D, sa: NSA}
+
+- id: tips_10y
+  name: 10-year real Treasury yield (TIPS)
+  category: rates
+  frequency: daily
+  status: implemented
+  source: Federal Reserve Board (H.15)
+  source_url: https://www.federalreserve.gov/releases/h15/
+  series_id: DFII10
+  transform: level
+  decimals: 2
+  unit: "%"
+  seasonal_adjustment: NSA
+  definition: Market yield on Treasury inflation-indexed securities at 10-year constant maturity.
+  check: {title: ["10-Year", "Inflation-Indexed"], units: ["percent"], frequency: D, sa: NSA}
+
+- id: effr
+  name: Effective Federal Funds Rate
+  category: rates
+  frequency: daily
+  status: implemented
+  source: Federal Reserve Bank of New York
+  source_url: https://www.newyorkfed.org/markets/reference-rates/effr
+  series_id: EFFR
+  transform: level
+  decimals: 2
+  unit: "%"
+  seasonal_adjustment: NSA
+  definition: Volume-weighted median of overnight federal funds transactions, published each business day by the New York Fed.
+  check: {title: ["Effective Federal Funds Rate"], units: ["percent"], frequency: D, sa: NSA}
+
+- id: fed_target_upper
+  name: Federal Funds target range, upper limit
+  category: rates
+  frequency: daily
+  status: implemented
+  source: Federal Reserve Board (FOMC)
+  source_url: https://www.federalreserve.gov/monetarypolicy/openmarket.htm
+  series_id: DFEDTARU
+  transform: level
+  decimals: 2
+  unit: "%"
+  seasonal_adjustment: NSA
+  definition: Upper limit of the FOMC's target range for the federal funds rate.
+  check: {title: ["Federal Funds Target Range", "Upper"], units: ["percent"], frequency: D, sa: NSA}
+
+- id: fed_target_lower
+  name: Federal Funds target range, lower limit
+  category: rates
+  frequency: daily
+  status: implemented
+  source: Federal Reserve Board (FOMC)
+  source_url: https://www.federalreserve.gov/monetarypolicy/openmarket.htm
+  series_id: DFEDTARL
+  transform: level
+  decimals: 2
+  unit: "%"
+  seasonal_adjustment: NSA
+  definition: Lower limit of the FOMC's target range for the federal funds rate.
+  check: {title: ["Federal Funds Target Range", "Lower"], units: ["percent"], frequency: D, sa: NSA}
+
+- id: term_premium_10y
+  name: 10-year Treasury term premium (Kim-Wright)
+  category: rates
+  frequency: daily
+  status: implemented
+  source: Federal Reserve Board (Kim-Wright three-factor model)
+  source_url: https://www.federalreserve.gov/econres/notes/feds-notes/
+  series_id: THREEFYTP10
+  transform: level
+  decimals: 2
+  unit: "%"
+  seasonal_adjustment: NSA
+  definition: Model-estimated term premium on a 10-year zero-coupon Treasury bond from the Kim-Wright arbitrage-free three-factor term structure model. A model estimate, not a market quote; updated with a lag.
+  notes: The New York Fed ACM term premium is a different model and is not on FRED.
+  check: {title: ["Term Premium", "10 Year"], units: ["percent"], frequency: D, sa: NSA}
+
+- id: breakeven_5y
+  name: 5-year breakeven inflation
+  category: rates
+  frequency: daily
+  status: implemented
+  source: Federal Reserve Bank of St. Louis (from H.15)
+  source_url: https://fred.stlouisfed.org/series/T5YIE
+  series_id: T5YIE
+  transform: level
+  decimals: 2
+  unit: "%"
+  seasonal_adjustment: NSA
+  definition: 5-year constant-maturity nominal yield minus 5-year constant-maturity TIPS yield.
+  check: {title: ["5-Year Breakeven Inflation"], units: ["percent"], frequency: D, sa: NSA}
+
+- id: breakeven_10y
+  name: 10-year breakeven inflation
+  category: rates
+  frequency: daily
+  status: implemented
+  source: Federal Reserve Bank of St. Louis (from H.15)
+  source_url: https://fred.stlouisfed.org/series/T10YIE
+  series_id: T10YIE
+  transform: level
+  decimals: 2
+  unit: "%"
+  seasonal_adjustment: NSA
+  definition: 10-year constant-maturity nominal yield minus 10-year constant-maturity TIPS yield.
+  check: {title: ["10-Year Breakeven Inflation"], units: ["percent"], frequency: D, sa: NSA}
+
+- id: fwd_5y5y
+  name: 5-year, 5-year forward inflation compensation
+  category: rates
+  frequency: daily
+  status: implemented
+  source: Federal Reserve Bank of St. Louis (from H.15)
+  source_url: https://fred.stlouisfed.org/series/T5YIFR
+  series_id: T5YIFR
+  transform: level
+  decimals: 2
+  unit: "%"
+  seasonal_adjustment: NSA
+  definition: Expected average inflation over the five-year period beginning five years ahead, derived from nominal and TIPS constant-maturity yields.
+  check: {title: ["5-Year, 5-Year Forward"], units: ["percent"], frequency: D, sa: NSA}
+
+# -----------------------------------------------------------------------------
+# B. Inflation and Inflation Expectations
+# -----------------------------------------------------------------------------
+- id: cpi_yoy
+  name: Headline CPI, year-on-year
+  category: inflation
+  frequency: monthly
+  status: implemented
+  priority: core
+  source: BLS
+  source_url: https://www.bls.gov/cpi/
+  series_id: CPIAUCNS
+  transform: pct_yoy
+  unit: "%"
+  seasonal_adjustment: NSA
+  definition: 12-month % change in the CPI-U all items index, US city average.
+  method: Calculated from the not seasonally adjusted index, which is the BLS convention for 12-month changes. Index values are published to 3 decimals; the result is rounded to 1 decimal.
+  check: {title: ["Consumer Price Index", "All Items"], units: ["index"], frequency: M, sa: NSA}
+
+- id: cpi_mom
+  name: Headline CPI, month-on-month
+  category: inflation
+  frequency: monthly
+  status: implemented
+  source: BLS
+  source_url: https://www.bls.gov/cpi/
+  series_id: CPIAUCSL
+  transform: pct_mom
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: 1-month % change in the seasonally adjusted CPI-U all items index.
+  method: Calculated from the seasonally adjusted index (BLS convention for monthly changes), rounded to 1 decimal.
+  check: {title: ["Consumer Price Index", "All Items"], units: ["index"], frequency: M, sa: SA}
+
+- id: core_cpi_yoy
+  name: Core CPI, year-on-year
+  category: inflation
+  frequency: monthly
+  status: implemented
+  priority: core
+  source: BLS
+  source_url: https://www.bls.gov/cpi/
+  series_id: CPILFENS
+  transform: pct_yoy
+  unit: "%"
+  seasonal_adjustment: NSA
+  definition: 12-month % change in the CPI-U all items less food and energy index.
+  method: Calculated from the not seasonally adjusted index (BLS convention), rounded to 1 decimal.
+  check: {title: ["Consumer Price Index", "Less Food and Energy"], units: ["index"], frequency: M, sa: NSA}
+
+- id: core_cpi_mom
+  name: Core CPI, month-on-month
+  category: inflation
+  frequency: monthly
+  status: implemented
+  source: BLS
+  source_url: https://www.bls.gov/cpi/
+  series_id: CPILFESL
+  transform: pct_mom
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: 1-month % change in the seasonally adjusted CPI-U all items less food and energy index.
+  check: {title: ["Consumer Price Index", "Less Food and Energy"], units: ["index"], frequency: M, sa: SA}
+
+- id: pce_yoy
+  name: Headline PCE inflation, year-on-year
+  category: inflation
+  frequency: monthly
+  status: implemented
+  source: BEA
+  source_url: https://www.bea.gov/data/personal-consumption-expenditures-price-index
+  series_id: PCEPI
+  transform: pct_yoy
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: 12-month % change in the PCE chain-type price index.
+  method: Calculated from the index as published on FRED (3 decimals). BEA calculates from unrounded data, so a 0.1 difference from BEA's published rate is possible in rare cases.
+  check: {title: ["Personal Consumption Expenditures", "Price Index"], units: ["index"], frequency: M, sa: SA}
+
+- id: core_pce_yoy
+  name: Core PCE inflation, year-on-year
+  category: inflation
+  frequency: monthly
+  status: implemented
+  priority: core
+  source: BEA
+  source_url: https://www.bea.gov/data/personal-consumption-expenditures-price-index-excluding-food-and-energy
+  series_id: PCEPILFE
+  transform: pct_yoy
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: 12-month % change in the PCE price index excluding food and energy.
+  method: Calculated from the index as published on FRED (3 decimals). BEA calculates from unrounded data, so a 0.1 difference from BEA's published rate is possible in rare cases.
+  check: {title: ["Personal Consumption Expenditures", "Excluding Food and Energy"], units: ["index"], frequency: M, sa: SA}
+
+- id: core_pce_mom
+  name: Core PCE inflation, month-on-month
+  category: inflation
+  frequency: monthly
+  status: implemented
+  source: BEA
+  source_url: https://www.bea.gov/data/personal-consumption-expenditures-price-index-excluding-food-and-energy
+  series_id: PCEPILFE
+  transform: pct_mom
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: 1-month % change in the PCE price index excluding food and energy.
+  method: As for core PCE year-on-year; rounding differences of 0.1 with BEA's published figure are possible.
+  check: {title: ["Personal Consumption Expenditures", "Excluding Food and Energy"], units: ["index"], frequency: M, sa: SA}
+
+- id: ppi_fd_mom
+  name: Producer Price Index, final demand, month-on-month
+  category: inflation
+  frequency: monthly
+  status: implemented
+  source: BLS
+  source_url: https://www.bls.gov/ppi/
+  series_id: PPIFIS
+  transform: pct_mom
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: 1-month % change in the seasonally adjusted PPI for final demand (BLS headline measure).
+  notes: PPI final demand 12-month change (BLS uses the not seasonally adjusted index) awaits verification of the NSA series identifier.
+  check: {title: ["Producer Price Index", "Final Demand"], units: ["index"], frequency: M, sa: SA}
+
+- id: eci_qoq
+  name: Employment Cost Index, total compensation, quarter-on-quarter
+  category: inflation
+  frequency: quarterly
+  status: implemented
+  source: BLS
+  source_url: https://www.bls.gov/eci/
+  series_id: ECIALLCIV
+  transform: pct_qoq
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: 3-month % change (not annualised) in the ECI for total compensation, all civilian workers.
+  check: {title: ["Employment Cost Index", "Total compensation", "Civilian"], units: ["index"], frequency: Q, sa: SA}
+
+- id: umich_infl_1y
+  name: University of Michigan 1-year inflation expectations
+  category: inflation
+  frequency: monthly
+  status: implemented
+  priority: core
+  source: University of Michigan, Surveys of Consumers
+  source_url: https://www.sca.isr.umich.edu/
+  series_id: MICH
+  fred_delayed: true
+  transform: level
+  unit: "%"
+  seasonal_adjustment: NSA
+  definition: Median expected price change over the next 12 months, Surveys of Consumers.
+  notes: >-
+    FRED carries University of Michigan data with a publisher-requested delay. The
+    registry flag fred_delayed (and any delay statement in the FRED series notes) makes
+    the dashboard withhold the Published On and Next Release fields
+    for this series (they would reflect FRED's posting date, not the official release),
+    and shows the delay in the status column. Preliminary mid-month readings are not
+    carried by FRED.
+  check: {title: ["Inflation Expectation"], units: ["percent"], frequency: M, sa: NSA}
+
+- id: umich_infl_5_10y
+  name: University of Michigan 5-10-year inflation expectations
+  category: inflation
+  frequency: monthly
+  status: awaiting
+  source: University of Michigan, Surveys of Consumers
+  source_url: https://www.sca.isr.umich.edu/
+  provider: none
+  unit: "%"
+  definition: Median expected annual price change over the next 5-10 years.
+  notes: Not on FRED. Published on the Surveys of Consumers website; terms of reuse and the stability of the download files need to be confirmed before automated retrieval.
+
+- id: nyfed_sce_1y
+  name: New York Fed 1-year inflation expectations (SCE)
+  category: inflation
+  frequency: monthly
+  status: awaiting
+  source: Federal Reserve Bank of New York, Survey of Consumer Expectations
+  source_url: https://www.newyorkfed.org/microeconomics/sce
+  provider: none
+  unit: "%"
+  definition: Median one-year-ahead expected inflation rate.
+  notes: Not on FRED. Published as an Excel workbook on the New York Fed website; a parser is required and must be tested against the workbook layout.
+
+- id: nyfed_sce_3y
+  name: New York Fed 3-year inflation expectations (SCE)
+  category: inflation
+  frequency: monthly
+  status: awaiting
+  source: Federal Reserve Bank of New York, Survey of Consumer Expectations
+  source_url: https://www.newyorkfed.org/microeconomics/sce
+  provider: none
+  unit: "%"
+  definition: Median three-year-ahead expected inflation rate.
+  notes: As for SCE 1-year.
+
+- id: nyfed_sce_5y
+  name: New York Fed 5-year inflation expectations (SCE)
+  category: inflation
+  frequency: monthly
+  status: awaiting
+  source: Federal Reserve Bank of New York, Survey of Consumer Expectations
+  source_url: https://www.newyorkfed.org/microeconomics/sce
+  provider: none
+  unit: "%"
+  definition: Median five-year-ahead expected inflation rate.
+  notes: As for SCE 1-year.
+
+- id: trimmed_pce_dallas
+  name: Trimmed-mean PCE inflation, 12-month (Dallas Fed)
+  category: inflation
+  frequency: monthly
+  status: implemented
+  source: Federal Reserve Bank of Dallas
+  source_url: https://www.dallasfed.org/research/pce
+  series_id: PCETRIM12M159SFRBDAL
+  transform: level
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: 12-month trimmed-mean PCE inflation rate published by the Dallas Fed.
+  notes: >-
+    The request listed "Cleveland Fed trimmed-mean PCE". The Cleveland Fed publishes
+    trimmed-mean and median CPI; the trimmed-mean PCE measure is published by the
+    Dallas Fed. Both are listed under their correct names rather than substituted.
+  check: {title: ["Trimmed Mean PCE"], units: ["percent"], frequency: M, sa: SA}
+
+- id: trimmed_cpi_cleveland
+  name: Trimmed-mean CPI, monthly annualised (Cleveland Fed)
+  category: inflation
+  frequency: monthly
+  status: implemented
+  source: Federal Reserve Bank of Cleveland
+  source_url: https://www.clevelandfed.org/indicators-and-data/median-cpi
+  series_id: TRMMEANCPIM158SFRBCLE
+  transform: level
+  unit: "% ann."
+  seasonal_adjustment: SA
+  definition: 16% trimmed-mean CPI, 1-month change expressed at an annual rate.
+  check: {title: ["Trimmed-Mean", "Consumer Price Index"], units: ["annual rate"], frequency: M, sa: SA}
+
+- id: cleveland_nowcast
+  name: Cleveland Fed inflation nowcast
+  category: inflation
+  frequency: daily
+  status: awaiting
+  source: Federal Reserve Bank of Cleveland
+  source_url: https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting
+  provider: none
+  unit: "%"
+  definition: Cleveland Fed daily nowcast of CPI and PCE inflation (a model estimate).
+  notes: Not on FRED. No documented public API identified; would require retrieval from the Cleveland Fed website.
+
+# -----------------------------------------------------------------------------
+# C. Employment and Labour Markets
+# -----------------------------------------------------------------------------
+- id: nfp_change
+  name: Nonfarm payroll employment, monthly change
+  category: labour
+  frequency: monthly
+  status: implemented
+  priority: core
+  source: BLS
+  source_url: https://www.bls.gov/ces/
+  series_id: PAYEMS
+  transform: diff
+  decimals: 0
+  unit: thousands
+  seasonal_adjustment: SA
+  definition: Month-on-month change in total nonfarm payroll employment (Current Employment Statistics survey).
+  stages: [First estimate, Second estimate, Third estimate]
+  check: {title: ["All Employees", "Total Nonfarm"], units: ["thousands"], frequency: M, sa: SA}
+
+- id: unrate
+  name: Unemployment rate (U-3)
+  category: labour
+  frequency: monthly
+  status: implemented
+  priority: core
+  source: BLS
+  source_url: https://www.bls.gov/cps/
+  series_id: UNRATE
+  transform: level
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: Unemployed persons as a % of the civilian labour force (Current Population Survey).
+  check: {title: ["Unemployment Rate"], units: ["percent"], frequency: M, sa: SA}
+
+- id: u6
+  name: Underemployment rate (U-6)
+  category: labour
+  frequency: monthly
+  status: implemented
+  source: BLS
+  source_url: https://www.bls.gov/cps/
+  series_id: U6RATE
+  transform: level
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: Unemployed, plus marginally attached workers, plus those employed part time for economic reasons, as a % of the labour force plus marginally attached workers.
+  check: {title: ["Total Unemployed", "Part Time for Economic Reasons"], units: ["percent"], frequency: M, sa: SA}
+
+- id: claims_initial
+  name: Initial jobless claims
+  category: labour
+  frequency: weekly
+  status: implemented
+  priority: core
+  source: US Department of Labor
+  source_url: https://www.dol.gov/ui/data.pdf
+  series_id: ICSA
+  transform: level
+  scale: 0.001
+  decimals: 0
+  unit: thousands
+  seasonal_adjustment: SA
+  definition: Initial claims for state unemployment insurance, week ending Saturday.
+  check: {title: ["Initial Claims"], units: ["number"], frequency: W, sa: SA}
+
+- id: claims_continuing
+  name: Continuing jobless claims
+  category: labour
+  frequency: weekly
+  status: implemented
+  source: US Department of Labor
+  source_url: https://www.dol.gov/ui/data.pdf
+  series_id: CCSA
+  transform: level
+  scale: 0.001
+  decimals: 0
+  unit: thousands
+  seasonal_adjustment: SA
+  definition: Insured unemployment (continued weeks claimed), week ending Saturday. Reported one week behind initial claims.
+  check: {title: ["Continued Claims"], units: ["number"], frequency: W, sa: SA}
+
+- id: jolts_openings
+  name: JOLTS job openings
+  category: labour
+  frequency: monthly
+  status: implemented
+  source: BLS
+  source_url: https://www.bls.gov/jlt/
+  series_id: JTSJOL
+  transform: level
+  decimals: 0
+  unit: thousands
+  seasonal_adjustment: SA
+  definition: Job openings, total nonfarm, on the last business day of the month.
+  check: {title: ["Job Openings", "Total Nonfarm"], units: ["thousands"], frequency: M, sa: SA}
+
+- id: jolts_quits
+  name: JOLTS quits rate
+  category: labour
+  frequency: monthly
+  status: implemented
+  source: BLS
+  source_url: https://www.bls.gov/jlt/
+  series_id: JTSQUR
+  transform: level
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: Quits during the month as a % of total employment, total nonfarm.
+  check: {title: ["Quits", "Total Nonfarm"], units: ["rate|percent"], frequency: M, sa: SA}
+
+- id: jolts_hires
+  name: JOLTS hiring rate
+  category: labour
+  frequency: monthly
+  status: implemented
+  source: BLS
+  source_url: https://www.bls.gov/jlt/
+  series_id: JTSHIR
+  transform: level
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: Hires during the month as a % of total employment, total nonfarm.
+  check: {title: ["Hires", "Total Nonfarm"], units: ["rate|percent"], frequency: M, sa: SA}
+
+- id: jolts_layoffs
+  name: JOLTS layoffs and discharges rate
+  category: labour
+  frequency: monthly
+  status: implemented
+  source: BLS
+  source_url: https://www.bls.gov/jlt/
+  series_id: JTSLDR
+  transform: level
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: Layoffs and discharges during the month as a % of total employment, total nonfarm.
+  check: {title: ["Layoffs and Discharges", "Total Nonfarm"], units: ["rate|percent"], frequency: M, sa: SA}
+
+- id: ahe_yoy
+  name: Average hourly earnings, year-on-year
+  category: labour
+  frequency: monthly
+  status: implemented
+  source: BLS
+  source_url: https://www.bls.gov/ces/
+  series_id: CES0500000003
+  transform: pct_yoy
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: 12-month % change in average hourly earnings of all employees, total private.
+  check: {title: ["Average Hourly Earnings", "Total Private"], units: ["dollars"], frequency: M, sa: SA}
+
+- id: ahe_mom
+  name: Average hourly earnings, month-on-month
+  category: labour
+  frequency: monthly
+  status: implemented
+  source: BLS
+  source_url: https://www.bls.gov/ces/
+  series_id: CES0500000003
+  transform: pct_mom
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: 1-month % change in average hourly earnings of all employees, total private.
+  stages: [First estimate, Second estimate, Third estimate]
+  check: {title: ["Average Hourly Earnings", "Total Private"], units: ["dollars"], frequency: M, sa: SA}
+
+- id: lfpr
+  name: Labour force participation rate
+  category: labour
+  frequency: monthly
+  status: implemented
+  source: BLS
+  source_url: https://www.bls.gov/cps/
+  series_id: CIVPART
+  transform: level
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: Civilian labour force as a % of the civilian noninstitutional population aged 16 and over.
+  check: {title: ["Labor Force Participation Rate"], units: ["percent"], frequency: M, sa: SA}
+
+- id: emratio
+  name: Employment-to-population ratio
+  category: labour
+  frequency: monthly
+  status: implemented
+  source: BLS
+  source_url: https://www.bls.gov/cps/
+  series_id: EMRATIO
+  transform: level
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: Civilian employment as a % of the civilian noninstitutional population aged 16 and over.
+  check: {title: ["Employment-Population Ratio"], units: ["percent"], frequency: M, sa: SA}
+
+- id: avg_weekly_hours
+  name: Average weekly hours, all employees, total private
+  category: labour
+  frequency: monthly
+  status: implemented
+  source: BLS
+  source_url: https://www.bls.gov/ces/
+  series_id: AWHAETP
+  transform: level
+  unit: hours
+  seasonal_adjustment: SA
+  definition: Average weekly hours of all employees on private nonfarm payrolls.
+  check: {title: ["Average Weekly Hours", "Total Private"], units: ["hours"], frequency: M, sa: SA}
+
+- id: sahm
+  name: Sahm Rule recession indicator (real-time)
+  category: labour
+  frequency: monthly
+  status: implemented
+  source: Federal Reserve Bank of St. Louis (Claudia Sahm method, BLS data)
+  source_url: https://fred.stlouisfed.org/series/SAHMREALTIME
+  series_id: SAHMREALTIME
+  transform: level
+  decimals: 2
+  unit: "% pts"
+  seasonal_adjustment: SA
+  definition: 3-month average unemployment rate minus its minimum over the previous 12 months, using data as available at each date. Measured in percentage points.
+  check: {title: ["Sahm Rule"], units: ["percentage points"], frequency: M, sa: SA}
+
+# -----------------------------------------------------------------------------
+# D. Economic Growth and Business Activity
+# -----------------------------------------------------------------------------
+- id: gdp_qoq_saar
+  name: Real GDP growth, quarter-on-quarter annualised
+  category: growth
+  frequency: quarterly
+  status: implemented
+  priority: core
+  source: BEA
+  source_url: https://www.bea.gov/data/gdp/gross-domestic-product
+  series_id: A191RL1Q225SBEA
+  transform: level
+  unit: "% ann."
+  seasonal_adjustment: SAAR
+  definition: "% change in real GDP from the preceding quarter, seasonally adjusted at an annual rate (BEA published rate)."
+  stages: [Advance estimate, Second estimate, Third estimate]
+  check: {title: ["Real Gross Domestic Product"], units: ["percent change"], frequency: Q, sa: SAAR}
+
+- id: gdp_yoy
+  name: Real GDP growth, year-on-year
+  category: growth
+  frequency: quarterly
+  status: implemented
+  source: BEA
+  source_url: https://www.bea.gov/data/gdp/gross-domestic-product
+  series_id: GDPC1
+  transform: pct_yoy
+  unit: "%"
+  seasonal_adjustment: SAAR
+  definition: "% change in real GDP (chained dollars) from the same quarter a year earlier."
+  method: Calculated from the chained-dollar level series.
+  stages: [Advance estimate, Second estimate, Third estimate]
+  check: {title: ["Real Gross Domestic Product"], units: ["chained"], frequency: Q, sa: SA}
+
+- id: real_final_sales_pdp
+  name: Real final sales to private domestic purchasers
+  category: growth
+  frequency: quarterly
+  status: awaiting
+  source: BEA
+  source_url: https://www.bea.gov/data/gdp/gross-domestic-product
+  provider: none
+  unit: "% ann."
+  definition: Consumer spending plus private fixed investment, real, % change at an annual rate.
+  notes: Published by BEA in the GDP release. The FRED series identifier has not yet been verified, so it is not connected.
+
+- id: gdi_qoq_saar
+  name: Real Gross Domestic Income growth, annualised
+  category: growth
+  frequency: quarterly
+  status: implemented
+  source: BEA
+  source_url: https://www.bea.gov/data/income-saving/gross-domestic-income
+  series_id: A261RL1Q225SBEA
+  transform: level
+  unit: "% ann."
+  seasonal_adjustment: SAAR
+  definition: "% change in real GDI from the preceding quarter, seasonally adjusted at an annual rate."
+  next_release_caveat: GDI is normally not published with the advance GDP estimate, so the next scheduled GDP release may not update this series.
+  check: {title: ["Real Gross Domestic Income"], units: ["percent change"], frequency: Q, sa: SA}
+
+- id: gdpnow
+  name: Atlanta Fed GDPNow (nowcast)
+  category: growth
+  frequency: quarterly
+  status: implemented
+  source: Federal Reserve Bank of Atlanta
+  source_url: https://www.atlantafed.org/cqer/research/gdpnow
+  series_id: GDPNOW
+  transform: level
+  unit: "% ann."
+  seasonal_adjustment: SAAR
+  nowcast: true
+  definition: Atlanta Fed model nowcast of real GDP growth (annualised) for the quarter shown. A model estimate updated several times per quarter; it is not reported GDP.
+  check: {title: ["GDPNow"], units: ["percent"], frequency: Q, sa: SA}
+
+- id: indpro_mom
+  name: Industrial production, month-on-month
+  category: growth
+  frequency: monthly
+  status: implemented
+  source: Federal Reserve Board (G.17)
+  source_url: https://www.federalreserve.gov/releases/g17/
+  series_id: INDPRO
+  transform: pct_mom
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: 1-month % change in the industrial production index, total index.
+  check: {title: ["Industrial Production", "Total Index"], units: ["index"], frequency: M, sa: SA}
+
+- id: cu_mfg
+  name: Capacity utilisation, manufacturing
+  category: growth
+  frequency: monthly
+  status: implemented
+  source: Federal Reserve Board (G.17)
+  source_url: https://www.federalreserve.gov/releases/g17/
+  series_id: MCUMFN
+  transform: level
+  unit: "% of capacity"
+  seasonal_adjustment: SA
+  definition: Manufacturing output as a % of estimated sustainable maximum output (NAICS basis).
+  check: {title: ["Capacity Utilization", "Manufacturing"], units: ["percent"], frequency: M, sa: SA}
+
+- id: ism_mfg_pmi
+  name: ISM Manufacturing PMI
+  category: growth
+  frequency: monthly
+  status: licensed
+  source: Institute for Supply Management
+  source_url: https://www.ismworld.org/
+  provider: none
+  unit: index
+  definition: Composite diffusion index of US manufacturing activity.
+  notes: ISM data were withdrawn from FRED in 2016. Redistribution requires an ISM licence; headline figures are free to view on the ISM website but not via an API.
+
+- id: ism_mfg_new_orders
+  name: ISM Manufacturing New Orders
+  category: growth
+  frequency: monthly
+  status: licensed
+  source: Institute for Supply Management
+  source_url: https://www.ismworld.org/
+  provider: none
+  unit: index
+  definition: ISM manufacturing new orders diffusion index.
+  notes: As for ISM Manufacturing PMI.
+
+- id: ism_mfg_prices
+  name: ISM Manufacturing Prices Paid
+  category: growth
+  frequency: monthly
+  status: licensed
+  source: Institute for Supply Management
+  source_url: https://www.ismworld.org/
+  provider: none
+  unit: index
+  definition: ISM manufacturing prices diffusion index.
+  notes: As for ISM Manufacturing PMI.
+
+- id: ism_svc_pmi
+  name: ISM Services PMI
+  category: growth
+  frequency: monthly
+  status: licensed
+  source: Institute for Supply Management
+  source_url: https://www.ismworld.org/
+  provider: none
+  unit: index
+  definition: Composite diffusion index of US services activity.
+  notes: As for ISM Manufacturing PMI.
+
+- id: ism_svc_new_orders
+  name: ISM Services New Orders
+  category: growth
+  frequency: monthly
+  status: licensed
+  source: Institute for Supply Management
+  source_url: https://www.ismworld.org/
+  provider: none
+  unit: index
+  definition: ISM services new orders diffusion index.
+  notes: As for ISM Manufacturing PMI.
+
+- id: ism_svc_prices
+  name: ISM Services Prices Paid
+  category: growth
+  frequency: monthly
+  status: licensed
+  source: Institute for Supply Management
+  source_url: https://www.ismworld.org/
+  provider: none
+  unit: index
+  definition: ISM services prices diffusion index.
+  notes: As for ISM Manufacturing PMI.
+
+- id: durables_mom
+  name: Durable goods orders, month-on-month
+  category: growth
+  frequency: monthly
+  status: implemented
+  source: US Census Bureau (M3 survey)
+  source_url: https://www.census.gov/manufacturing/m3/
+  series_id: DGORDER
+  transform: pct_mom
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: 1-month % change in the value of manufacturers' new orders for durable goods.
+  stages: [Advance report, Full report]
+  check: {title: ["New Orders", "Durable Goods"], units: ["dollars"], frequency: M, sa: SA}
+
+- id: core_capex_mom
+  name: Core capital goods orders, month-on-month
+  category: growth
+  frequency: monthly
+  status: implemented
+  source: US Census Bureau (M3 survey)
+  source_url: https://www.census.gov/manufacturing/m3/
+  series_id: NEWORDER
+  transform: pct_mom
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: 1-month % change in new orders for nondefence capital goods excluding aircraft.
+  stages: [Advance report, Full report]
+  check: {title: ["Nondefense Capital Goods Excluding Aircraft"], units: ["dollars"], frequency: M, sa: SA}
+
+- id: cfnai
+  name: Chicago Fed National Activity Index
+  category: growth
+  frequency: monthly
+  status: implemented
+  source: Federal Reserve Bank of Chicago
+  source_url: https://www.chicagofed.org/research/data/cfnai/current-data
+  series_id: CFNAI
+  transform: level
+  decimals: 2
+  unit: index
+  seasonal_adjustment: NSA
+  definition: Weighted average of 85 monthly activity indicators; zero indicates growth at the historical trend rate.
+  check: {title: ["Chicago Fed National Activity Index"], units: ["index"], frequency: M}
+
+- id: cb_lei
+  name: Conference Board Leading Economic Index
+  category: growth
+  frequency: monthly
+  status: licensed
+  source: The Conference Board
+  source_url: https://www.conference-board.org/topics/us-leading-indicators
+  provider: none
+  unit: index
+  definition: Composite of ten leading indicators.
+  notes: Proprietary; data require a Conference Board subscription. Not on FRED.
+
+- id: nfib
+  name: NFIB Small Business Optimism Index
+  category: growth
+  frequency: monthly
+  status: unavailable
+  source: National Federation of Independent Business
+  source_url: https://www.nfib.com/surveys/small-business-economic-trends/
+  provider: none
+  unit: index
+  definition: Composite of ten small-business survey components.
+  notes: Published as a PDF report. No official machine-readable feed or API identified.
+
+# -----------------------------------------------------------------------------
+# E. Consumer Spending and Sentiment
+# -----------------------------------------------------------------------------
+- id: retail_mom
+  name: Retail sales, month-on-month
+  category: consumer
+  frequency: monthly
+  status: implemented
+  source: US Census Bureau
+  source_url: https://www.census.gov/retail/
+  series_id: RSAFS
+  transform: pct_mom
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: 1-month % change in advance estimates of retail and food services sales (nominal).
+  stages: [Advance estimate, Preliminary estimate]
+  check: {title: ["Retail Sales", "Retail Trade and Food Services"], units: ["dollars"], frequency: M, sa: SA}
+
+- id: retail_control
+  name: Retail sales control group
+  category: consumer
+  frequency: monthly
+  status: awaiting
+  source: US Census Bureau
+  source_url: https://www.census.gov/retail/
+  provider: none
+  unit: "%"
+  definition: Retail sales excluding autos, gasoline, building materials and food services (a market convention, not a Census-published aggregate).
+  notes: Requires derivation from four Census component series. Not connected until the component identifiers and the derivation are verified against the published release.
+
+- id: real_pce_mom
+  name: Real personal consumption expenditure, month-on-month
+  category: consumer
+  frequency: monthly
+  status: implemented
+  source: BEA
+  source_url: https://www.bea.gov/data/income-saving/personal-income
+  series_id: PCEC96
+  transform: pct_mom
+  unit: "%"
+  seasonal_adjustment: SAAR
+  definition: 1-month % change in real personal consumption expenditures (chained dollars).
+  check: {title: ["Real Personal Consumption Expenditures"], units: ["chained"], frequency: M, sa: SA}
+
+- id: real_dpi_mom
+  name: Real disposable personal income, month-on-month
+  category: consumer
+  frequency: monthly
+  status: implemented
+  source: BEA
+  source_url: https://www.bea.gov/data/income-saving/personal-income
+  series_id: DSPIC96
+  transform: pct_mom
+  unit: "%"
+  seasonal_adjustment: SAAR
+  definition: 1-month % change in real disposable personal income (chained dollars).
+  check: {title: ["Real Disposable Personal Income"], units: ["chained"], frequency: M, sa: SA}
+
+- id: saving_rate
+  name: Personal saving rate
+  category: consumer
+  frequency: monthly
+  status: implemented
+  source: BEA
+  source_url: https://www.bea.gov/data/income-saving/personal-saving-rate
+  series_id: PSAVERT
+  transform: level
+  unit: "%"
+  seasonal_adjustment: SAAR
+  definition: Personal saving as a % of disposable personal income.
+  check: {title: ["Personal Saving Rate"], units: ["percent"], frequency: M, sa: SA}
+
+- id: umich_sentiment
+  name: University of Michigan Consumer Sentiment Index
+  category: consumer
+  frequency: monthly
+  status: implemented
+  source: University of Michigan, Surveys of Consumers
+  source_url: https://www.sca.isr.umich.edu/
+  series_id: UMCSENT
+  fred_delayed: true
+  transform: level
+  unit: index
+  seasonal_adjustment: NSA
+  definition: Index of consumer sentiment (1966 Q1 = 100).
+  notes: See the note on University of Michigan 1-year inflation expectations regarding FRED publication delays and preliminary readings.
+  check: {title: ["Consumer Sentiment"], units: ["index"], frequency: M, sa: NSA}
+
+- id: umich_current
+  name: University of Michigan Current Economic Conditions Index
+  category: consumer
+  frequency: monthly
+  status: awaiting
+  source: University of Michigan, Surveys of Consumers
+  source_url: https://www.sca.isr.umich.edu/
+  provider: none
+  unit: index
+  definition: Index of current economic conditions.
+  notes: Not on FRED. As for 5-10-year inflation expectations.
+
+- id: umich_expectations
+  name: University of Michigan Consumer Expectations Index
+  category: consumer
+  frequency: monthly
+  status: awaiting
+  source: University of Michigan, Surveys of Consumers
+  source_url: https://www.sca.isr.umich.edu/
+  provider: none
+  unit: index
+  definition: Index of consumer expectations.
+  notes: Not on FRED. As for 5-10-year inflation expectations.
+
+- id: cb_confidence
+  name: Conference Board Consumer Confidence Index
+  category: consumer
+  frequency: monthly
+  status: licensed
+  source: The Conference Board
+  source_url: https://www.conference-board.org/topics/consumer-confidence
+  provider: none
+  unit: index
+  definition: Consumer Confidence Index (1985 = 100).
+  notes: Proprietary; requires a Conference Board subscription.
+
+- id: cb_expectations
+  name: Conference Board Consumer Expectations Index
+  category: consumer
+  frequency: monthly
+  status: licensed
+  source: The Conference Board
+  source_url: https://www.conference-board.org/topics/consumer-confidence
+  provider: none
+  unit: index
+  definition: Expectations component of the Consumer Confidence Index.
+  notes: Proprietary; requires a Conference Board subscription.
+
+- id: consumer_credit_change
+  name: Consumer credit, monthly change
+  category: consumer
+  frequency: monthly
+  status: implemented
+  source: Federal Reserve Board (G.19)
+  source_url: https://www.federalreserve.gov/releases/g19/current/
+  series_id: TOTALSL
+  transform: diff
+  scale: 0.001
+  unit: "$bn"
+  seasonal_adjustment: SA
+  definition: Month-on-month change in total consumer credit owned and securitised, outstanding. FRED publishes in $ millions; shown in $ billions.
+  check: {title: ["Consumer Credit"], units: ["millions"], frequency: M, sa: SA}
+
+- id: debt_service_ratio
+  name: Household debt service ratio
+  category: consumer
+  frequency: quarterly
+  status: implemented
+  source: Federal Reserve Board
+  source_url: https://www.federalreserve.gov/releases/housedebt/
+  series_id: TDSP
+  transform: level
+  decimals: 2
+  unit: "% of DPI"
+  seasonal_adjustment: SA
+  definition: Household debt service payments as a % of disposable personal income.
+  check: {title: ["Household Debt Service Payments"], units: ["percent"], frequency: Q, sa: SA}
+
+# -----------------------------------------------------------------------------
+# F. Housing and Property
+# -----------------------------------------------------------------------------
+- id: housing_starts
+  name: Housing starts
+  category: housing
+  frequency: monthly
+  status: implemented
+  source: US Census Bureau
+  source_url: https://www.census.gov/construction/nrc/
+  series_id: HOUST
+  transform: level
+  decimals: 0
+  unit: "thous. SAAR"
+  seasonal_adjustment: SAAR
+  definition: New privately owned housing units started, total, seasonally adjusted annual rate.
+  check: {title: ["Housing Units Started"], units: ["thousands"], frequency: M, sa: SA}
+
+- id: building_permits
+  name: Building permits
+  category: housing
+  frequency: monthly
+  status: implemented
+  source: US Census Bureau
+  source_url: https://www.census.gov/construction/nrc/
+  series_id: PERMIT
+  transform: level
+  decimals: 0
+  unit: "thous. SAAR"
+  seasonal_adjustment: SAAR
+  definition: New privately owned housing units authorised in permit-issuing places, seasonally adjusted annual rate.
+  check: {title: ["Housing Units Authorized"], units: ["thousands"], frequency: M, sa: SA}
+
+- id: new_home_sales
+  name: New home sales
+  category: housing
+  frequency: monthly
+  status: implemented
+  source: US Census Bureau
+  source_url: https://www.census.gov/construction/nrs/
+  series_id: HSN1F
+  transform: level
+  decimals: 0
+  unit: "thous. SAAR"
+  seasonal_adjustment: SAAR
+  definition: New one-family houses sold, seasonally adjusted annual rate.
+  check: {title: ["New One Family Houses Sold"], units: ["thousands"], frequency: M, sa: SA}
+
+- id: existing_home_sales
+  name: Existing home sales
+  category: housing
+  frequency: monthly
+  status: licensed
+  source: National Association of Realtors
+  source_url: https://www.nar.realtor/research-and-statistics/housing-statistics/existing-home-sales
+  provider: none
+  unit: "mn SAAR"
+  definition: Existing-home sales, seasonally adjusted annual rate.
+  notes: NAR data are proprietary; FRED carries only a limited window under licence terms. Requires NAR data access.
+
+- id: pending_home_sales
+  name: Pending home sales
+  category: housing
+  frequency: monthly
+  status: licensed
+  source: National Association of Realtors
+  source_url: https://www.nar.realtor/research-and-statistics/housing-statistics/pending-home-sales
+  provider: none
+  unit: index
+  definition: Pending Home Sales Index.
+  notes: Proprietary NAR data; not on FRED.
+
+- id: case_shiller_yoy
+  name: Case-Shiller US National Home Price Index, year-on-year
+  category: housing
+  frequency: monthly
+  status: implemented
+  source: S&P Dow Jones Indices
+  source_url: https://www.spglobal.com/spdji/en/index-family/indicators/
+  series_id: CSUSHPINSA
+  transform: pct_yoy
+  unit: "%"
+  seasonal_adjustment: NSA
+  definition: 12-month % change in the not seasonally adjusted national index (the basis S&P uses for annual changes). Published with a two-month lag.
+  check: {title: ["Case-Shiller", "National"], units: ["index"], frequency: M, sa: NSA}
+
+- id: fhfa_hpi_mom
+  name: FHFA House Price Index (purchase-only), month-on-month
+  category: housing
+  frequency: monthly
+  status: implemented
+  source: Federal Housing Finance Agency
+  source_url: https://www.fhfa.gov/data/hpi
+  series_id: HPIPONM226S
+  transform: pct_mom
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: 1-month % change in the seasonally adjusted FHFA purchase-only house price index, United States.
+  check: {title: ["Purchase Only House Price Index"], units: ["index"], frequency: M, sa: SA}
+
+- id: nahb_hmi
+  name: NAHB/Wells Fargo Housing Market Index
+  category: housing
+  frequency: monthly
+  status: awaiting
+  source: National Association of Home Builders
+  source_url: https://www.nahb.org/news-and-economics/housing-economics/indices/housing-market-index
+  provider: none
+  unit: index
+  definition: Builder sentiment diffusion index for new single-family homes.
+  notes: Not on FRED. Published on the NAHB website; terms of reuse and a stable machine-readable file need to be confirmed.
+
+- id: mortgage30
+  name: 30-year fixed mortgage rate (Freddie Mac PMMS)
+  category: housing
+  frequency: weekly
+  status: implemented
+  source: Freddie Mac
+  source_url: https://www.freddiemac.com/pmms
+  series_id: MORTGAGE30US
+  transform: level
+  decimals: 2
+  unit: "%"
+  seasonal_adjustment: NSA
+  definition: Average 30-year fixed-rate mortgage rate from the Primary Mortgage Market Survey, published Thursdays.
+  check: {title: ["30-Year Fixed Rate Mortgage"], units: ["percent"], frequency: W, sa: NSA}
+
+- id: mba_purchase
+  name: MBA mortgage purchase applications
+  category: housing
+  frequency: weekly
+  status: licensed
+  source: Mortgage Bankers Association
+  source_url: https://www.mba.org/news-and-research/research-and-economics/single-family-research/weekly-applications-survey
+  provider: none
+  unit: index
+  definition: MBA Weekly Applications Survey, purchase index.
+  notes: Proprietary; requires an MBA subscription.
+
+- id: months_supply_new
+  name: Months' supply of new houses for sale
+  category: housing
+  frequency: monthly
+  status: implemented
+  source: US Census Bureau
+  source_url: https://www.census.gov/construction/nrs/
+  series_id: MSACSR
+  transform: level
+  unit: months
+  seasonal_adjustment: SA
+  definition: Ratio of new houses for sale to new houses sold at the current sales rate. New homes only; existing-home inventory (NAR) is licensed.
+  check: {title: ["Monthly Supply of New Houses"], units: ["months"], frequency: M, sa: SA}
+
+- id: housing_affordability
+  name: Housing Affordability Index
+  category: housing
+  frequency: monthly
+  status: licensed
+  source: National Association of Realtors
+  source_url: https://www.nar.realtor/research-and-statistics/housing-statistics/housing-affordability-index
+  provider: none
+  unit: index
+  definition: NAR Housing Affordability Index.
+  notes: Proprietary NAR data.
+
+# -----------------------------------------------------------------------------
+# G. Credit and Financial Conditions
+# -----------------------------------------------------------------------------
+- id: hy_oas
+  name: US High Yield option-adjusted spread
+  category: credit
+  frequency: daily
+  status: implemented
+  priority: core
+  source: ICE Data Indices (via FRED)
+  source_url: https://fred.stlouisfed.org/series/BAMLH0A0HYM2
+  series_id: BAMLH0A0HYM2
+  transform: level
+  scale: 100
+  decimals: 0
+  unit: bp
+  seasonal_adjustment: NSA
+  definition: ICE BofA US High Yield Index option-adjusted spread over Treasuries. FRED publishes in percent; shown in basis points (x100).
+  notes: ICE licence terms limit the history FRED displays. Sufficient for the 1-year comparison.
+  check: {title: ["High Yield", "Option-Adjusted Spread"], units: ["percent"], frequency: D, sa: NSA}
+
+- id: ig_oas
+  name: US Investment Grade corporate option-adjusted spread
+  category: credit
+  frequency: daily
+  status: implemented
+  source: ICE Data Indices (via FRED)
+  source_url: https://fred.stlouisfed.org/series/BAMLC0A0CM
+  series_id: BAMLC0A0CM
+  transform: level
+  scale: 100
+  decimals: 0
+  unit: bp
+  seasonal_adjustment: NSA
+  definition: ICE BofA US Corporate Index option-adjusted spread over Treasuries. Shown in basis points (x100).
+  check: {title: ["US Corporate Index", "Option-Adjusted Spread"], units: ["percent"], frequency: D, sa: NSA}
+
+- id: sloos_ci_standards
+  name: SLOOS, C&I lending standards (large and middle-market firms)
+  category: credit
+  frequency: quarterly
+  status: implemented
+  source: Federal Reserve Board (Senior Loan Officer Opinion Survey)
+  source_url: https://www.federalreserve.gov/data/sloos.htm
+  series_id: DRTSCILM
+  transform: level
+  unit: "net %"
+  seasonal_adjustment: NSA
+  definition: Net % of domestic banks tightening standards for commercial and industrial loans to large and middle-market firms.
+  check: {title: ["Tightening Standards", "Commercial and Industrial Loans", "Large and Middle-Market"], units: ["percent"], frequency: Q, sa: NSA}
+
+- id: sloos_consumer_standards
+  name: SLOOS, credit card lending standards
+  category: credit
+  frequency: quarterly
+  status: implemented
+  source: Federal Reserve Board (Senior Loan Officer Opinion Survey)
+  source_url: https://www.federalreserve.gov/data/sloos.htm
+  series_id: DRTSCLCC
+  transform: level
+  unit: "net %"
+  seasonal_adjustment: NSA
+  definition: Net % of domestic banks tightening standards for consumer loans, credit cards.
+  check: {title: ["Tightening Standards", "Credit Card"], units: ["percent"], frequency: Q, sa: NSA}
+
+- id: sloos_ci_demand
+  name: SLOOS, C&I loan demand (large and middle-market firms)
+  category: credit
+  frequency: quarterly
+  status: implemented
+  source: Federal Reserve Board (Senior Loan Officer Opinion Survey)
+  source_url: https://www.federalreserve.gov/data/sloos.htm
+  series_id: DRSDCILM
+  transform: level
+  unit: "net %"
+  seasonal_adjustment: NSA
+  definition: Net % of domestic banks reporting stronger demand for commercial and industrial loans from large and middle-market firms.
+  check: {title: ["Stronger Demand", "Commercial and Industrial Loans"], units: ["percent"], frequency: Q, sa: NSA}
+
+- id: nfci
+  name: Chicago Fed National Financial Conditions Index
+  category: credit
+  frequency: weekly
+  status: implemented
+  source: Federal Reserve Bank of Chicago
+  source_url: https://www.chicagofed.org/research/data/nfci/current-data
+  series_id: NFCI
+  transform: level
+  decimals: 2
+  unit: index
+  seasonal_adjustment: NSA
+  definition: Weighted average of 105 financial indicators; positive values indicate tighter-than-average conditions. Revised weekly.
+  check: {title: ["National Financial Conditions Index"], units: ["index"], frequency: W, sa: NSA}
+
+- id: anfci
+  name: Chicago Fed Adjusted National Financial Conditions Index
+  category: credit
+  frequency: weekly
+  status: implemented
+  source: Federal Reserve Bank of Chicago
+  source_url: https://www.chicagofed.org/research/data/nfci/current-data
+  series_id: ANFCI
+  transform: level
+  decimals: 2
+  unit: index
+  seasonal_adjustment: NSA
+  definition: NFCI adjusted to remove variation explained by economic conditions and inflation.
+  check: {title: ["Adjusted National Financial Conditions Index"], units: ["index"], frequency: W, sa: NSA}
+
+- id: ci_loans_yoy
+  name: Commercial and industrial bank loans, year-on-year
+  category: credit
+  frequency: monthly
+  status: implemented
+  source: Federal Reserve Board (H.8)
+  source_url: https://www.federalreserve.gov/releases/h8/current/
+  series_id: BUSLOANS
+  transform: pct_yoy
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: 12-month % change in commercial and industrial loans, all commercial banks (monthly average).
+  check: {title: ["Commercial and Industrial Loans", "All Commercial Banks"], units: ["billions"], frequency: M, sa: SA}
+
+- id: cc_delinquency
+  name: Credit card delinquency rate (commercial banks)
+  category: credit
+  frequency: quarterly
+  status: implemented
+  source: Federal Reserve Board
+  source_url: https://www.federalreserve.gov/releases/chargeoff/
+  series_id: DRCCLACBS
+  transform: level
+  decimals: 2
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: Delinquency rate on credit card loans, all commercial banks.
+  check: {title: ["Delinquency Rate", "Credit Card"], units: ["percent"], frequency: Q, sa: SA}
+
+- id: mortgage_delinquency
+  name: Single-family mortgage delinquency rate (commercial banks)
+  category: credit
+  frequency: quarterly
+  status: implemented
+  source: Federal Reserve Board
+  source_url: https://www.federalreserve.gov/releases/chargeoff/
+  series_id: DRSFRMACBS
+  transform: level
+  decimals: 2
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: Delinquency rate on single-family residential mortgages booked in domestic offices, all commercial banks. Excludes mortgages held outside the banking system.
+  check: {title: ["Delinquency Rate", "Single-Family Residential Mortgages"], units: ["percent"], frequency: Q, sa: SA}
+
+- id: fed_total_assets
+  name: Federal Reserve total assets
+  category: credit
+  frequency: weekly
+  status: implemented
+  source: Federal Reserve Board (H.4.1)
+  source_url: https://www.federalreserve.gov/releases/h41/
+  series_id: WALCL
+  transform: level
+  scale: 0.001
+  decimals: 0
+  unit: "$bn"
+  seasonal_adjustment: NSA
+  definition: Total assets of the Federal Reserve, Wednesday level. FRED publishes in $ millions; shown in $ billions.
+  check: {title: ["Total Assets"], units: ["millions"], frequency: W, sa: NSA}
+
+- id: m2_yoy
+  name: US M2 money supply, year-on-year
+  category: credit
+  frequency: monthly
+  status: implemented
+  source: Federal Reserve Board (H.6)
+  source_url: https://www.federalreserve.gov/releases/h6/
+  series_id: M2SL
+  transform: pct_yoy
+  unit: "%"
+  seasonal_adjustment: SA
+  definition: 12-month % change in M2.
+  check: {title: ["M2"], units: ["billions"], frequency: M, sa: SA}
+
+- id: reserves
+  name: Bank reserve balances with Federal Reserve Banks
+  category: credit
+  frequency: weekly
+  status: implemented
+  source: Federal Reserve Board (H.4.1)
+  source_url: https://www.federalreserve.gov/releases/h41/
+  series_id: WRESBAL
+  transform: level
+  scale: 0.001
+  decimals: 0
+  unit: "$bn"
+  seasonal_adjustment: NSA
+  definition: Reserve balances with Federal Reserve Banks, week average. FRED publishes in $ millions; shown in $ billions.
+  check: {title: ["Reserve Balances"], units: ["millions"], frequency: W, sa: NSA}
+
+- id: on_rrp
+  name: Overnight reverse repo facility balances
+  category: credit
+  frequency: daily
+  status: implemented
+  source: Federal Reserve Bank of New York
+  source_url: https://www.newyorkfed.org/markets/desk-operations/reverse-repo
+  series_id: RRPONTSYD
+  transform: level
+  decimals: 1
+  unit: "$bn"
+  seasonal_adjustment: NSA
+  definition: Overnight reverse repurchase agreements, Treasury securities sold by the Fed in temporary open market operations.
+  check: {title: ["Overnight Reverse Repurchase"], units: ["billions"], frequency: D, sa: NSA}
+
+# -----------------------------------------------------------------------------
+# H. Corporate Earnings and Financial Markets
+# -----------------------------------------------------------------------------
+- id: corp_profits_qoq
+  name: Corporate profits (with IVA and CCAdj), quarter-on-quarter
+  category: markets
+  frequency: quarterly
+  status: implemented
+  source: BEA
+  source_url: https://www.bea.gov/data/income-saving/corporate-profits
+  series_id: CPROFIT
+  transform: pct_qoq
+  unit: "%"
+  seasonal_adjustment: SAAR
+  definition: "% change (not annualised) in corporate profits from current production, with inventory valuation and capital consumption adjustments."
+  next_release_caveat: Corporate profits are normally first published with the second GDP estimate, so the next scheduled GDP release may not update this series.
+  check: {title: ["Corporate Profits", "Inventory Valuation", "Capital Consumption"], units: ["billions"], frequency: Q, sa: SA}
+
+- id: sp500_fwd_eps
+  name: S&P 500 forward earnings estimates
+  category: markets
+  frequency: weekly
+  status: licensed
+  source: LSEG I/B/E/S, FactSet or S&P Global
+  source_url: https://www.spglobal.com/spdji/en/indices/equity/sp-500/
+  provider: none
+  unit: "$"
+  definition: Consensus next-12-month operating EPS for the S&P 500.
+  notes: Consensus estimates are proprietary.
+
+- id: sp500_fwd_pe
+  name: S&P 500 forward P/E
+  category: markets
+  frequency: daily
+  status: licensed
+  source: LSEG I/B/E/S, FactSet or S&P Global
+  source_url: https://www.spglobal.com/spdji/en/indices/equity/sp-500/
+  provider: none
+  unit: x
+  definition: Index level divided by consensus next-12-month EPS.
+  notes: Requires licensed consensus estimates.
+
+- id: sp500_earnings_yield
+  name: S&P 500 earnings yield
+  category: markets
+  frequency: daily
+  status: licensed
+  source: S&P Dow Jones Indices
+  source_url: https://www.spglobal.com/spdji/en/indices/equity/sp-500/
+  provider: none
+  unit: "%"
+  definition: Earnings per share divided by index level.
+  notes: Requires licensed index earnings data.
+
+- id: vix
+  name: VIX volatility index
+  category: markets
+  frequency: daily
+  status: implemented
+  source: Cboe Global Markets (via FRED)
+  source_url: https://www.cboe.com/tradable_products/vix/
+  series_id: VIXCLS
+  transform: level
+  decimals: 2
+  unit: index
+  seasonal_adjustment: NSA
+  definition: Cboe Volatility Index, daily close.
+  check: {title: ["CBOE Volatility Index"], units: ["index"], frequency: D, sa: NSA}
+
+- id: move
+  name: ICE BofA MOVE Index
+  category: markets
+  frequency: daily
+  status: licensed
+  source: ICE Data Indices
+  source_url: https://www.ice.com/
+  provider: none
+  unit: index
+  definition: Treasury implied volatility index.
+  notes: Proprietary ICE index; not on FRED.
+
+- id: sp500_ew_vs_cw
+  name: S&P 500 equal-weight versus cap-weight performance
+  category: markets
+  frequency: daily
+  status: licensed
+  source: S&P Dow Jones Indices
+  source_url: https://www.spglobal.com/spdji/en/indices/equity/sp-500-equal-weight-index/
+  provider: none
+  unit: "%"
+  definition: Relative total return of the equal-weight index versus the cap-weight index.
+  notes: Index levels require an S&P DJI licence for redistribution.
+
+- id: default_rates
+  name: Corporate default rates
+  category: markets
+  frequency: monthly
+  status: licensed
+  source: Moody's or S&P Global Ratings
+  source_url: https://www.moodys.com/
+  provider: none
+  unit: "%"
+  definition: Trailing 12-month speculative-grade default rate.
+  notes: Rating-agency data are proprietary.
+
+# -----------------------------------------------------------------------------
+# I. Fiscal Policy, Currencies and Commodities
+# -----------------------------------------------------------------------------
+- id: deficit_monthly
+  name: Federal budget surplus or deficit, monthly
+  category: fiscal
+  frequency: monthly
+  status: implemented
+  source: US Treasury (Monthly Treasury Statement)
+  source_url: https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/
+  series_id: MTSDS133FMS
+  transform: level
+  scale: 0.001
+  unit: "$bn"
+  seasonal_adjustment: NSA
+  definition: Federal surplus (+) or deficit (-) for the month. FRED publishes in $ millions; shown in $ billions.
+  check: {title: ["Federal Surplus or Deficit"], units: ["millions"], frequency: M, sa: NSA}
+
+- id: deficit_12m
+  name: Federal budget surplus or deficit, rolling 12 months
+  category: fiscal
+  frequency: monthly
+  status: implemented
+  source: US Treasury (Monthly Treasury Statement)
+  source_url: https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/
+  series_id: MTSDS133FMS
+  transform: sum_12m
+  scale: 0.001
+  decimals: 0
+  unit: "$bn"
+  seasonal_adjustment: NSA
+  definition: Sum of the latest 12 monthly surpluses (+) or deficits (-).
+  method: Calculated; requires all 12 months to be present.
+  check: {title: ["Federal Surplus or Deficit"], units: ["millions"], frequency: M, sa: NSA}
+
+- id: federal_debt
+  name: Total public debt outstanding
+  category: fiscal
+  frequency: daily
+  status: implemented
+  source: US Treasury (Debt to the Penny)
+  source_url: https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/
+  provider: treasury_fiscal
+  series_id: debt_to_penny
+  transform: level
+  scale: 0.000000001
+  decimals: 0
+  unit: "$bn"
+  seasonal_adjustment: NSA
+  definition: Total public debt outstanding (debt held by the public plus intragovernmental holdings), as of the record date.
+  notes: Retrieved from the Treasury Fiscal Data API (no key required). The record date is the date the figure measures; Treasury publishes it the following business day.
+
+- id: federal_interest
+  name: Federal government interest payments (NIPA)
+  category: fiscal
+  frequency: quarterly
+  status: implemented
+  source: BEA
+  source_url: https://www.bea.gov/
+  series_id: A091RC1Q027SBEA
+  transform: level
+  decimals: 0
+  unit: "$bn SAAR"
+  seasonal_adjustment: SAAR
+  definition: Federal government current expenditures, interest payments, national accounts basis, seasonally adjusted annual rate.
+  check: {title: ["Federal government current expenditures", "Interest payments"], units: ["billions"], frequency: Q, sa: SA}
+
+- id: usd_broad
+  name: Trade-weighted US dollar index, broad
+  category: fiscal
+  frequency: daily
+  status: implemented
+  source: Federal Reserve Board (H.10)
+  source_url: https://www.federalreserve.gov/releases/h10/
+  series_id: DTWEXBGS
+  transform: level
+  decimals: 2
+  unit: index
+  seasonal_adjustment: NSA
+  definition: Nominal broad trade-weighted index of the US dollar against goods and services trading partners (Jan 2006 = 100).
+  check: {title: ["Nominal Broad U.S. Dollar Index"], units: ["index"], frequency: D, sa: NSA}
+
+- id: wti
+  name: WTI crude oil price
+  category: fiscal
+  frequency: daily
+  status: implemented
+  source: US Energy Information Administration
+  source_url: https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm
+  series_id: DCOILWTICO
+  transform: level
+  decimals: 2
+  unit: "$/bbl"
+  seasonal_adjustment: NSA
+  definition: West Texas Intermediate spot price, Cushing, Oklahoma.
+  check: {title: ["West Texas Intermediate"], units: ["dollars per barrel"], frequency: D, sa: NSA}
+
+- id: brent
+  name: Brent crude oil price
+  category: fiscal
+  frequency: daily
+  status: implemented
+  source: US Energy Information Administration
+  source_url: https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm
+  series_id: DCOILBRENTEU
+  transform: level
+  decimals: 2
+  unit: "$/bbl"
+  seasonal_adjustment: NSA
+  definition: Brent spot price, Europe.
+  check: {title: ["Brent"], units: ["dollars per barrel"], frequency: D, sa: NSA}
+
+- id: copper
+  name: Copper price (IMF, monthly average)
+  category: fiscal
+  frequency: monthly
+  status: implemented
+  source: International Monetary Fund (Primary Commodity Prices)
+  source_url: https://www.imf.org/en/Research/commodity-prices
+  series_id: PCOPPUSDM
+  transform: level
+  decimals: 0
+  unit: "$/tonne"
+  seasonal_adjustment: NSA
+  definition: Global price of copper, monthly average, US dollars per metric tonne.
+  notes: A monthly benchmark. Daily exchange prices (LME, COMEX) are licensed.
+  check: {title: ["Global price of Copper"], units: ["metric ton"], frequency: M, sa: NSA}
+
+- id: trade_balance
+  name: US trade balance, goods and services
+  category: fiscal
+  frequency: monthly
+  status: implemented
+  source: US Census Bureau and BEA
+  source_url: https://www.bea.gov/data/intl-trade-investment/international-trade-goods-and-services
+  series_id: BOPGSTB
+  transform: level
+  scale: 0.001
+  unit: "$bn"
+  seasonal_adjustment: SA
+  definition: Balance on goods and services, balance of payments basis. FRED publishes in $ millions; shown in $ billions.
+  check: {title: ["Trade Balance", "Goods and Services"], units: ["millions"], frequency: M, sa: SA}
+
+- id: fed_receipts
+  name: Federal government receipts, monthly
+  category: fiscal
+  frequency: monthly
+  status: implemented
+  source: US Treasury (Monthly Treasury Statement)
+  source_url: https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/
+  series_id: MTSR133FMS
+  transform: level
+  scale: 0.001
+  unit: "$bn"
+  seasonal_adjustment: NSA
+  definition: Total federal receipts for the month. Shown in $ billions.
+  check: {title: ["Federal Receipts"], units: ["millions"], frequency: M, sa: NSA}
+
+- id: fed_outlays
+  name: Federal government outlays, monthly
+  category: fiscal
+  frequency: monthly
+  status: implemented
+  source: US Treasury (Monthly Treasury Statement)
+  source_url: https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/
+  series_id: MTSO133FMS
+  transform: level
+  scale: 0.001
+  unit: "$bn"
+  seasonal_adjustment: NSA
+  definition: Total federal outlays for the month. Shown in $ billions.
+  check: {title: ["Federal Outlays"], units: ["millions"], frequency: M, sa: NSA}
