@@ -10,7 +10,7 @@ Generated from `config/indicators.yaml` and the latest run (`data/update-status.
 | Unavailable | 1 |
 | **Total catalogue** | **122** |
 
-Latest run, implemented indicators: config_error: 3, current: 88, delayed_source: 1.
+Latest run, implemented indicators: current: 90, delayed_source: 2.
 
 ## Interest Rates and Treasury Markets
 
@@ -45,7 +45,7 @@ Latest run, implemented indicators: config_error: 3, current: 88, delayed_source
 | Core PCE inflation, month-on-month | monthly | Implemented | current | BEA | PCEPILFE | pct_mom |  |
 | Producer Price Index, final demand, month-on-month | monthly | Implemented | current | BLS | PPIFIS | pct_mom | PPI final demand 12-month change (BLS uses the not seasonally adjusted index) awaits verification of the NSA series identifier. |
 | Employment Cost Index, total compensation, quarter-on-quarter | quarterly | Implemented | current | BLS | ECIALLCIV | pct_qoq |  |
-| University of Michigan 1-year inflation expectations (core) | monthly | Implemented | current | University of Michigan, Surveys of Consumers | MICH | level | FRED states when a source requires a publication delay. If the FRED series notes report a delay, the dashboard withholds the Published On and Next Release fields for this series (they would reflect FRED's posting date, not the official release), and shows the delay in the status column. Preliminary mid-month readings are not carried by FRED. |
+| University of Michigan 1-year inflation expectations (core) | monthly | Implemented | delayed_source | University of Michigan, Surveys of Consumers | MICH | level | FRED carries University of Michigan data with a publisher-requested delay. The registry flag fred_delayed (and any delay statement in the FRED series notes) makes the dashboard withhold the Published On and Next Release fields for this series (they would reflect FRED's posting date, not the official release), and shows the delay in the status column. Preliminary mid-month readings are not carried by FRED. Shown on FRED with a publisher-requested delay. |
 | University of Michigan 5-10-year inflation expectations | monthly | Awaiting integration |  | University of Michigan, Surveys of Consumers |  |  | Not on FRED. Published on the Surveys of Consumers website; terms of reuse and the stability of the download files need to be confirmed before automated retrieval. |
 | New York Fed 1-year inflation expectations (SCE) | monthly | Awaiting integration |  | Federal Reserve Bank of New York, Survey of Consumer Expectations |  |  | Not on FRED. Published as an Excel workbook on the New York Fed website; a parser is required and must be tested against the workbook layout. |
 | New York Fed 3-year inflation expectations (SCE) | monthly | Awaiting integration |  | Federal Reserve Bank of New York, Survey of Consumer Expectations |  |  | As for SCE 1-year. |
@@ -78,7 +78,7 @@ Latest run, implemented indicators: config_error: 3, current: 88, delayed_source
 
 | Indicator | Freq. | Status | Last run | Source | Series ID | Transform | Notes |
 |---|---|---|---|---|---|---|---|
-| Real GDP growth, quarter-on-quarter annualised (core) | quarterly | Implemented | config_error | BEA | A191RL1Q225SBEA | level | Withheld: series metadata does not match the registry (units lack 'annual rate' (FRED units: Percent Change from Preceding Period)) |
+| Real GDP growth, quarter-on-quarter annualised (core) | quarterly | Implemented | current | BEA | A191RL1Q225SBEA | level |  |
 | Real GDP growth, year-on-year | quarterly | Implemented | current | BEA | GDPC1 | pct_yoy |  |
 | Real final sales to private domestic purchasers | quarterly | Awaiting integration |  | BEA |  |  | Published by BEA in the GDP release. The FRED series identifier has not yet been verified, so it is not connected. |
 | Real Gross Domestic Income growth, annualised | quarterly | Implemented | current | BEA | A261RL1Q225SBEA | level |  |
@@ -111,7 +111,7 @@ Latest run, implemented indicators: config_error: 3, current: 88, delayed_source
 | University of Michigan Consumer Expectations Index | monthly | Awaiting integration |  | University of Michigan, Surveys of Consumers |  |  | Not on FRED. As for 5-10-year inflation expectations. |
 | Conference Board Consumer Confidence Index | monthly | Requires licence |  | The Conference Board |  |  | Proprietary; requires a Conference Board subscription. |
 | Conference Board Consumer Expectations Index | monthly | Requires licence |  | The Conference Board |  |  | Proprietary; requires a Conference Board subscription. |
-| Consumer credit, monthly change | monthly | Implemented | config_error | Federal Reserve Board (G.19) | TOTALSL | diff | Withheld: series metadata does not match the registry (units lack 'billions' (FRED units: Millions of U.S. Dollars)) |
+| Consumer credit, monthly change | monthly | Implemented | current | Federal Reserve Board (G.19) | TOTALSL | diff |  |
 | Household debt service ratio | quarterly | Implemented | current | Federal Reserve Board | TDSP | level |  |
 
 ## Housing and Property
@@ -147,7 +147,7 @@ Latest run, implemented indicators: config_error: 3, current: 88, delayed_source
 | Single-family mortgage delinquency rate (commercial banks) | quarterly | Implemented | current | Federal Reserve Board | DRSFRMACBS | level |  |
 | Federal Reserve total assets | weekly | Implemented | current | Federal Reserve Board (H.4.1) | WALCL | level |  |
 | US M2 money supply, year-on-year | monthly | Implemented | current | Federal Reserve Board (H.6) | M2SL | pct_yoy |  |
-| Bank reserve balances with Federal Reserve Banks | weekly | Implemented | config_error | Federal Reserve Board (H.4.1) | WRESBAL | level | Withheld: series metadata does not match the registry (units lack 'billions' (FRED units: Millions of U.S. Dollars)) |
+| Bank reserve balances with Federal Reserve Banks | weekly | Implemented | current | Federal Reserve Board (H.4.1) | WRESBAL | level |  |
 | Overnight reverse repo facility balances | daily | Implemented | current | Federal Reserve Bank of New York | RRPONTSYD | level |  |
 
 ## Corporate Earnings and Financial Markets
