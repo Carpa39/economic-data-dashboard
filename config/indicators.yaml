@@ -448,13 +448,15 @@ indicators:
   source: University of Michigan, Surveys of Consumers
   source_url: https://www.sca.isr.umich.edu/
   series_id: MICH
+  fred_delayed: true
   transform: level
   unit: "%"
   seasonal_adjustment: NSA
   definition: Median expected price change over the next 12 months, Surveys of Consumers.
   notes: >-
-    FRED states when a source requires a publication delay. If the FRED series notes
-    report a delay, the dashboard withholds the Published On and Next Release fields
+    FRED carries University of Michigan data with a publisher-requested delay. The
+    registry flag fred_delayed (and any delay statement in the FRED series notes) makes
+    the dashboard withhold the Published On and Next Release fields
     for this series (they would reflect FRED's posting date, not the official release),
     and shows the delay in the status column. Preliminary mid-month readings are not
     carried by FRED.
@@ -794,7 +796,7 @@ indicators:
   seasonal_adjustment: SAAR
   definition: "% change in real GDP from the preceding quarter, seasonally adjusted at an annual rate (BEA published rate)."
   stages: [Advance estimate, Second estimate, Third estimate]
-  check: {title: ["Real Gross Domestic Product"], units: ["percent change", "annual rate"], frequency: Q, sa: SA}
+  check: {title: ["Real Gross Domestic Product"], units: ["percent change"], frequency: Q, sa: SAAR}
 
 - id: gdp_yoy
   name: Real GDP growth, year-on-year
@@ -1103,6 +1105,7 @@ indicators:
   source: University of Michigan, Surveys of Consumers
   source_url: https://www.sca.isr.umich.edu/
   series_id: UMCSENT
+  fred_delayed: true
   transform: level
   unit: index
   seasonal_adjustment: NSA
@@ -1167,10 +1170,11 @@ indicators:
   source_url: https://www.federalreserve.gov/releases/g19/current/
   series_id: TOTALSL
   transform: diff
+  scale: 0.001
   unit: "$bn"
   seasonal_adjustment: SA
-  definition: Month-on-month change in total consumer credit owned and securitised, outstanding.
-  check: {title: ["Consumer Credit"], units: ["billions"], frequency: M, sa: SA}
+  definition: Month-on-month change in total consumer credit owned and securitised, outstanding. FRED publishes in $ millions; shown in $ billions.
+  check: {title: ["Consumer Credit"], units: ["millions"], frequency: M, sa: SA}
 
 - id: debt_service_ratio
   name: Household debt service ratio
@@ -1544,11 +1548,12 @@ indicators:
   source_url: https://www.federalreserve.gov/releases/h41/
   series_id: WRESBAL
   transform: level
+  scale: 0.001
   decimals: 0
   unit: "$bn"
   seasonal_adjustment: NSA
-  definition: Reserve balances with Federal Reserve Banks, week average.
-  check: {title: ["Reserve Balances"], units: ["billions"], frequency: W, sa: NSA}
+  definition: Reserve balances with Federal Reserve Banks, week average. FRED publishes in $ millions; shown in $ billions.
+  check: {title: ["Reserve Balances"], units: ["millions"], frequency: W, sa: NSA}
 
 - id: on_rrp
   name: Overnight reverse repo facility balances
