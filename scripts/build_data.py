@@ -65,7 +65,7 @@ def registry_for_frontend(reg: dict) -> dict:
             "id", "name", "category", "country", "frequency", "status", "priority", "source",
             "source_url", "provider", "series_id", "transform", "scale", "decimals", "unit",
             "seasonal_adjustment", "definition", "method", "notes", "stages", "nowcast",
-            "next_release_caveat",
+            "next_release_caveat", "fred_delayed",
         )}
         if ind.get("provider") == "fred" and ind.get("series_id"):
             item["series_url"] = fred_series_url(ind["series_id"])
@@ -145,6 +145,8 @@ def build_entry(ind: dict, raw: dict | None, err: str | None, prev: dict | None,
                    "next_release": None, "verified": False, "release_count": 0}
     release = raw.get("release") or {}
     delay_note = source_delay_note(meta) if raw["provider"] == "fred" else None
+    if not delay_note and ind.get("fred_delayed"):
+        delay_note = "This series is carried on FRED with a delay at the publisher's request."
     notes = []
     if raw["provider"] == "fred" and freq != "daily" and raw.get("pub_raw"):
         pr = raw["pub_raw"]
@@ -153,8 +155,22 @@ def build_entry(ind: dict, raw: dict | None, err: str | None, prev: dict | None,
             notes.append("FRED: " + delay_note + " Published On and Next Release are withheld because "
                          "FRED's posting dates are not the official release dates.")
         elif pr.get("obs_date") != comp["latest"]["date"]:
-            notes.append("Latest transformed value relates to an earlier period than the latest source "
-                         "observation; publication date not shown.")
+            # e.g. a 12-month change cannot be calculated for the newest month because the
+            # same month a year earlier is missing at source. Show the latest calculable
+            # period; keep the next release date, withhold the publication date.
+            info = publication_info(
+                obs_vintages=pr.get("obs_vintages", []),
+                vintage_dates=pr.get("vintage_dates", []),
+                release_dates=cal,
+                today=today,
+                stages=None,
+            )
+            publication["next_release"] = info["next_release"]
+            notes.append(
+                f"The source has published {pr.get('obs_date', '')[:7]}, but this measure cannot be calculated "
+                "for that period because the comparison period is missing at source (no estimate is made). "
+                "The latest calculable period is shown; its publication date is not shown."
+            )
         else:
             publication = publication_info(
                 obs_vintages=pr.get("obs_vintages", []),
