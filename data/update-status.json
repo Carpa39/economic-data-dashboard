@@ -1,8 +1,8 @@
 {
- "run_started": "2026-12-04T07:53:45+00:00",
- "run_finished": "2026-12-04T07:55:47+00:00",
+ "run_started": "2026-12-04T14:51:46+00:00",
+ "run_finished": "2026-12-04T14:53:57+00:00",
  "us_date_used_for_calendars": "2026-12-04",
- "last_successful_run": "2026-12-04T07:55:47+00:00",
+ "last_successful_run": "2026-12-04T14:53:57+00:00",
  "summary": {
   "implemented": 92,
   "retrieved_ok": 92,
@@ -11,469 +11,469 @@
   "no_data": 0,
   "outstanding": 0
  },
- "fred_api_calls": 219,
+ "fred_api_calls": 235,
  "source_errors": {},
  "provider_errors": [],
  "indicators": {
   "ust_2y": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "ust_5y": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "ust_10y": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "ust_30y": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "spread_10y2y": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "spread_10y3m": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "tips_5y": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "tips_10y": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "effr": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "fed_target_upper": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "fed_target_lower": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "term_premium_10y": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "breakeven_5y": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "breakeven_10y": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "fwd_5y5y": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "cpi_yoy": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "cpi_mom": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "core_cpi_yoy": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "core_cpi_mom": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "pce_yoy": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "core_pce_yoy": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "core_pce_mom": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "ppi_fd_mom": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "eci_qoq": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "umich_infl_1y": {
    "status": "delayed_source",
    "message": "Shown on FRED with a publisher-requested delay.",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "trimmed_pce_dallas": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "trimmed_cpi_cleveland": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "nfp_change": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "unrate": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "u6": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "claims_initial": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "claims_continuing": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "jolts_openings": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "jolts_quits": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "jolts_hires": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "jolts_layoffs": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "ahe_yoy": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "ahe_mom": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "lfpr": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "emratio": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "avg_weekly_hours": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "sahm": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "gdp_qoq_saar": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "gdp_yoy": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "gdi_qoq_saar": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "gdpnow": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "indpro_mom": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "cu_mfg": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "durables_mom": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "core_capex_mom": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "cfnai": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "retail_mom": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "real_pce_mom": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "real_dpi_mom": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "saving_rate": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "umich_sentiment": {
    "status": "delayed_source",
    "message": "Shown on FRED with a publisher-requested delay.",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "consumer_credit_change": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "debt_service_ratio": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "housing_starts": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "building_permits": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "new_home_sales": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "case_shiller_yoy": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "fhfa_hpi_mom": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "mortgage30": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "months_supply_new": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "hy_oas": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "ig_oas": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "sloos_ci_standards": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "sloos_consumer_standards": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "sloos_ci_demand": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "nfci": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "anfci": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "ci_loans_yoy": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "cc_delinquency": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "mortgage_delinquency": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "fed_total_assets": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "m2_yoy": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "reserves": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "on_rrp": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "corp_profits_qoq": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "vix": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "deficit_monthly": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "deficit_12m": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "federal_debt": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "federal_interest": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "usd_broad": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "wti": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "brent": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "copper": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "trade_balance": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "fed_receipts": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   },
   "fed_outlays": {
    "status": "current",
    "message": "",
-   "last_success": "2026-12-04T07:53:45+00:00"
+   "last_success": "2026-12-04T14:51:46+00:00"
   }
  }
 }
