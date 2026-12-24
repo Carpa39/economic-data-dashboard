@@ -10,7 +10,7 @@ Generated from `config/indicators.yaml` and the latest run (`data/update-status.
 | Unavailable | 1 |
 | **Total catalogue** | **122** |
 
-Latest run, implemented indicators: current: 90, delayed_source: 2.
+Latest run, implemented indicators: current: 87, delayed_source: 2, outstanding: 3.
 
 ## Interest Rates and Treasury Markets
 
@@ -78,7 +78,7 @@ Latest run, implemented indicators: current: 90, delayed_source: 2.
 
 | Indicator | Freq. | Status | Last run | Source | Series ID | Transform | Notes |
 |---|---|---|---|---|---|---|---|
-| Real GDP growth, quarter-on-quarter annualised (core) | quarterly | Implemented | current | BEA | A191RL1Q225SBEA | level |  |
+| Real GDP growth, quarter-on-quarter annualised (core) | quarterly | Implemented | outstanding | BEA | A191RL1Q225SBEA | level | Release scheduled for 2026-12-23 not yet reflected on FRED. |
 | Real GDP growth, year-on-year | quarterly | Implemented | current | BEA | GDPC1 | pct_yoy |  |
 | Real final sales to private domestic purchasers | quarterly | Awaiting integration |  | BEA |  |  | Published by BEA in the GDP release. The FRED series identifier has not yet been verified, so it is not connected. |
 | Real Gross Domestic Income growth, annualised | quarterly | Implemented | current | BEA | A261RL1Q225SBEA | level |  |
@@ -118,7 +118,7 @@ Latest run, implemented indicators: current: 90, delayed_source: 2.
 
 | Indicator | Freq. | Status | Last run | Source | Series ID | Transform | Notes |
 |---|---|---|---|---|---|---|---|
-| Housing starts | monthly | Implemented | current | US Census Bureau | HOUST | level |  |
+| Housing starts | monthly | Implemented | outstanding | US Census Bureau | HOUST | level | Release scheduled for 2026-12-23 not yet reflected on FRED. |
 | Building permits | monthly | Implemented | current | US Census Bureau | PERMIT | level |  |
 | New home sales | monthly | Implemented | current | US Census Bureau | HSN1F | level |  |
 | Existing home sales | monthly | Requires licence |  | National Association of Realtors |  |  | NAR data are proprietary; FRED carries only a limited window under licence terms. Requires NAR data access. |
@@ -170,7 +170,7 @@ Latest run, implemented indicators: current: 90, delayed_source: 2.
 | Federal budget surplus or deficit, monthly | monthly | Implemented | current | US Treasury (Monthly Treasury Statement) | MTSDS133FMS | level |  |
 | Federal budget surplus or deficit, rolling 12 months | monthly | Implemented | current | US Treasury (Monthly Treasury Statement) | MTSDS133FMS | sum_12m |  |
 | Total public debt outstanding | daily | Implemented | current | US Treasury (Debt to the Penny) | debt_to_penny | level | Retrieved from the Treasury Fiscal Data API (no key required). The record date is the date the figure measures; Treasury publishes it the following business day. |
-| Federal government interest payments (NIPA) | quarterly | Implemented | current | BEA | A091RC1Q027SBEA | level |  |
+| Federal government interest payments (NIPA) | quarterly | Implemented | outstanding | BEA | A091RC1Q027SBEA | level | Release scheduled for 2026-12-23 not yet reflected on FRED. |
 | Trade-weighted US dollar index, broad | daily | Implemented | current | Federal Reserve Board (H.10) | DTWEXBGS | level |  |
 | WTI crude oil price | daily | Implemented | current | US Energy Information Administration | DCOILWTICO | level |  |
 | Brent crude oil price | daily | Implemented | current | US Energy Information Administration | DCOILBRENTEU | level |  |
